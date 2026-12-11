@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="extName">全能二维码</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon32.png" alt="" width="18" height="18" />
+        <span class="brand-name" data-i18n="extName">全能二维码</span>
+      </div>
+      <button id="toggleSettingsBtn" class="btn-link" type="button" data-i18n="btnSettings">设置</button>
+    </header>
+
+    <div id="settingsBar" class="settings-bar hidden">
+      <label class="checkbox-row">
+        <input id="autoOpenCheckbox" type="checkbox" />
+        <span data-i18n="labelAutoOpen">识别到 http/https 网址时自动新标签打开</span>
+      </label>
+      <div class="settings-row">
+        <label class="ec-label" for="sizeSelect" data-i18n="labelDownloadSize">导出尺寸</label>
+        <select id="sizeSelect" class="select">
+          <option value="256">256 px</option>
+          <option value="512" selected>512 px</option>
+          <option value="1024">1024 px</option>
+        </select>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="gen" type="button" data-i18n="tabGen">生成</button>
+      <button class="tab" data-tab="scan" type="button" data-i18n="tabScan">识别</button>
+      <button class="tab" data-tab="history" type="button" data-i18n="tabHistory">历史</button>
+    </nav>
+
+    <!-- 生成页 -->
+    <section id="panel-gen" class="panel active">
+      <div class="qr-stage">
+        <canvas id="genCanvas" width="204" height="204" class="hidden"></canvas>
+        <div id="genPlaceholder" class="qr-placeholder" data-i18n="emptyQrHint">在下方输入网址或文本后生成二维码</div>
+        <div id="genError" class="msg-error hidden"></div>
+      </div>
+
+      <textarea id="genInput" class="textarea" rows="3" placeholder="输入网址或任意文本，实时生成二维码" data-i18n-placeholder="placeholderInput"></textarea>
+
+      <div class="toolbar">
+        <button id="usePageUrlBtn" class="btn" type="button" data-i18n="btnCurrentUrl">当前网址</button>
+        <label class="ec-label" for="ecSelect" data-i18n="labelEc">纠错</label>
+        <select id="ecSelect" class="select">
+          <option value="L">L</option>
+          <option value="M" selected>M</option>
+          <option value="Q">Q</option>
+          <option value="H">H</option>
+        </select>
+        <div class="spacer"></div>
+        <button id="copyQrImgBtn" class="btn" type="button" data-i18n="btnCopyImg">复制图</button>
+        <button id="downloadQrBtn" class="btn btn-primary" type="button" data-i18n="btnDownloadPng">下载 PNG</button>
+      </div>
+    </section>
+
+    <!-- 识别页 -->
+    <section id="panel-scan" class="panel">
+      <div class="scan-btn-row">
+        <button id="areaScanBtn" class="btn btn-primary flex1" type="button" data-i18n="btnAreaScan">框选网页 (Alt+Q)</button>
+        <button id="fullPageScanBtn" class="btn flex1" type="button" data-i18n="btnFullPageScan">扫当前可见画面</button>
+      </div>
+
+      <div id="dropZone" class="dropzone" tabindex="0" role="button" aria-label="点击选择或拖拽图片识别二维码" data-i18n-aria="dropZoneAria">
+        <div data-i18n="dropHintMain">点击选择图片、拖拽图片到此处</div>
+        <div class="dropzone-sub" data-i18n="dropHintSub">或打开面板直接按 Ctrl+V 粘贴截图</div>
+        <input id="fileInput" type="file" accept="image/*" class="hidden" />
+      </div>
+
+      <div id="scanResultBox" class="result-card hidden">
+        <div class="result-head">
+          <span id="scanResultType" class="tag">网页链接</span>
+          <span id="scanStatusNote" class="status-note"></span>
+        </div>
+        <div id="scanResultContent" class="result-text"></div>
+        <div id="scanResultActions" class="result-actions"></div>
+      </div>
+    </section>
+
+    <!-- 历史页 -->
+    <section id="panel-history" class="panel">
+      <div id="historyList" class="history-list"></div>
+      <div class="history-footer">
+        <span class="muted" data-i18n="historyHint">仅保存在本地浏览器，最多保留 50 条</span>
+        <button id="clearHistoryBtn" class="btn-link danger" type="button" data-i18n="btnClearHistory">清空历史</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="lib/jsQR.min.js"></script>
+  <script src="lib/qrcode.min.js"></script>
+  <script src="utils.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
